@@ -1,4 +1,5 @@
-const { OpenAI } = require("openai");
+const Dotenv = require('dotenv');
+Dotenv.config();
 
 
 const openai = new OpenAI({

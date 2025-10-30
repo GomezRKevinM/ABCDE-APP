@@ -15,11 +15,12 @@ const messages = [
 ]
 
 ---
-<div id="chat" class={`bg-primary text-primary h-screen w-1/4 fixed right-0 top-0 shadow-2xl`}>
+<div id="chat" class={`bg-primary text-primary h-screen w-1/4 fixed right-0 top-0 shadow-2xl open`}>
     <header class="bg-gray-800 flex items-center justify-between text-white p-4">
         <h1 class="text-2xl font-bold">{title}</h1>
-
-        <i class="fa-solid fa-right-long"></i>
+        <button id="back-button" type="button">
+            <i class="fa-solid fa-right-long"></i>
+        </button>
     </header>
     
     <ul class="flex flex-col mt-4">
@@ -57,26 +58,39 @@ const messages = [
         <slot />
     </ul>
    
-    <div class="w-1/4 fixed bottom-0 p-4 select-none">
-            <textarea class="w-full outline-0 p-2 px-4 rounded-full shadow-gray-500 shadow" id="input" placeholder="Escribe un mensaje..."></textarea>
+    <div class="w-5xl fixed bottom-0 p-4 select-none">
+            <input class="w-full outline-0 p-2 px-4 rounded-full shadow-gray-500 shadow" id="input" placeholder="Escribe un mensaje..."></input>
     </div>
-    <style>
-        #input{
-            outline: none;
-            width: 22rem;
-            min-height: 1.5rem;
-            height: 1.5rem;
-            resize: none
-            form-sizing: content;
+</ul>
+<script is:inline>
+    if (typeof window !== 'undefined') {
+        const backBtn = document.getElementById('back-button');
+        const chat = document.getElementById('chat');
+        if (backBtn && chat) {
+            backBtn.addEventListener('click', () => {
+                chat.classList.remove('open');
+                chat.classList.add('close');
+            });
         }
-        #chat{
-            transition: all 0.3s ease;
-        }
-        #chat.close{
-            transform: translateX(150%);
-        }
-        #chat.open{
-            transform: translateX(0);
-        }
-    </style>
+    }
+</script>
+<style>
+    #input{
+        outline: none;
+        width: 28rem;
+        min-height: 1.5rem;
+        height: 1.8rem;
+        resize: none;
+        form-sizing: content;
+    }
+    #chat{
+        transition: all 0.3s ease;
+    }
+    #chat.close{
+        transform: translateX(110%);
+    }
+    #chat.open{
+        transform: translateX(0);
+    }
+</style>
 </div>

@@ -44,7 +44,7 @@ import Nav from "../Components/Nav.astro";
   
         <nav class="bg-gray-800 p-4">
             <div class="container mx-auto">
-                <button class="rounded text-cyan-500 transition-all hover:bg-white hover:cursor-pointer group p-2 items-center flex">
+                <button id="show-chat" class="rounded text-cyan-500 transition-all hover:bg-white hover:cursor-pointer group p-2 items-center flex">
                     <i class="material-symbols-outlined transition-colors duration-300 ease-in-out group-hover:rotate-12 group-hover:text-cyan-400 text-2xl">speaker_notes</i>
                 </button>
             </div>
@@ -53,13 +53,12 @@ import Nav from "../Components/Nav.astro";
     <main class="container flex w-full h-full">
         <NavLat />
         <slot />
+        <Chat />
     </main>
 </body>
 </html>
 
 <script is:inline>
-
-
     const btn = document.getElementById('toggleNavBtn');
     const nav = document.getElementById('navLat');
     const navHeader = document.getElementById('navHeader');
@@ -68,14 +67,13 @@ import Nav from "../Components/Nav.astro";
     const savedNavState = localStorage.getItem('navState') || 'lateral';
     const savedChatAI = localStorage.getItem('chatAI') || 'hidden';
 
-
     btn.addEventListener('click', () => {
-            window.electronAPI.sendNotification({
-                title: '¡Hola!',
-                body: 'Notificación enviada desde Astro',
-                href: 'http://localhost:4321',
-                icon: './frontend/public/gemini.svg'
-            })
+        window.electronAPI.sendNotification({
+            title: '¡Hola!',
+            body: 'Notificación enviada desde Astro',
+            href: 'http://localhost:4321',
+            icon: './frontend/public/gemini.svg'
+        })
         const isNavHidden = nav.classList.contains('hidden');
 
         // Animación del nav lateral
@@ -99,4 +97,14 @@ import Nav from "../Components/Nav.astro";
         // Guardar el estado actual
         localStorage.setItem('navState', isNavHidden ? 'lateral' : 'header');
     });
+
+    // Mostrar el chat al presionar el botón show-chat
+    const showChatBtn = document.getElementById('show-chat');
+    const chat = document.getElementById('chat');
+    if (showChatBtn && chat) {
+        showChatBtn.addEventListener('click', () => {
+            chat.classList.remove('close');
+            chat.classList.add('open');
+        });
+    }
 </script>

@@ -1,43 +1,106 @@
-# Astro Starter Kit: Minimal
 
-```sh
-npm create astro@latest -- --template minimal
+# OpTime (ABCDE-APP)
+
+> Optimiza tu tiempo y gestiona tus tareas de forma inteligente con IA.
+
+## Descripción
+
+OpTime es una aplicación de productividad que permite crear, organizar, categorizar y gestionar tareas de manera eficiente. Incorpora un chat con IA para ayudarte a clasificar tareas y mejorar tu organización diaria. El sistema está construido con Electron, Astro, TailwindCSS, Express y SQLite.
+
+## Características principales
+
+- Gestión de tareas por estado: pendientes, en curso, completadas.
+- Listas de tareas personalizables.
+- Chat IA para ayuda y categorización automática.
+- Interfaz moderna y responsiva.
+- Persistencia local con SQLite.
+- Integración con Electron para escritorio.
+
+## Estructura del Proyecto
+
+```
+ABCDE-APP/
+├── main.js              # Entrada principal de Electron
+├── server.js            # API REST con Express y SQLite
+├── preload.js           # Preload para Electron
+├── frontend/            # Aplicación web (Astro + Tailwind)
+│   ├── src/
+│   │   ├── Components/  # Componentes Astro (Chat, Nav, etc)
+│   │   ├── Layout/      # Layout principal
+│   │   ├── lib/         # Lógica de cliente y utilidades
+│   │   ├── pages/       # Páginas (tareas, chat, ayuda, etc)
+│   │   └── styles/      # Estilos globales
+│   ├── public/          # Recursos estáticos
+│   ├── package.json     # Configuración frontend
+│   └── ...
+├── package.json         # Configuración general y scripts
+└── ...
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Instalación y ejecución
 
-## 🚀 Project Structure
+1. Clona el repositorio:
+	```sh
+	git clone https://github.com/GomezRKevinM/ABCDE-APP.git
+	cd ABCDE-APP
+	```
+2. Instala las dependencias principales:
+	```sh
+	npm install
+	cd frontend && npm install && cd ..
+	```
+3. Inicia la aplicación en modo desarrollo:
+	```sh
+	npm run dev
+	```
+	Esto iniciará el backend (Express/SQLite), el frontend (Astro) y la app de escritorio (Electron).
 
-Inside of your Astro project, you'll see the following folders and files:
+## Scripts útiles
 
-```text
-/
-├── public/
+| Comando                | Acción                                      |
+|------------------------|---------------------------------------------|
+| `npm run dev`          | Inicia todo el entorno en modo desarrollo   |
+| `npm start`            | Solo inicia la app Electron                 |
+| `npm run express`      | Solo inicia el backend Express              |
+| `npm run build`        | Compila el frontend para producción         |
+
+## Tecnologías utilizadas
+
+- **Electron**: Aplicación de escritorio multiplataforma
+- **Astro**: Framework web moderno para el frontend
+- **TailwindCSS**: Utilidades CSS para estilos rápidos y responsivos
+- **Express**: API REST para lógica de negocio y persistencia
+- **SQLite**: Base de datos local ligera
+- **OpenAI API**: (opcional) para funciones de IA
+
+## Estructura de carpetas clave (frontend)
+
+```
+frontend/
 ├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   ├── Components/   # Componentes UI reutilizables
+│   ├── Layout/       # Layouts de página
+│   ├── lib/          # Lógica de cliente, API, IA
+│   ├── pages/        # Páginas principales (tareas, chat, etc)
+│   └── styles/       # Estilos globales
+├── public/           # Imágenes, íconos, etc.
+├── package.json      # Scripts y dependencias
+└── ...
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## API y Backend
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+El backend expone endpoints REST para gestionar tareas, listas y mensajes de chat. Se encuentra en `server.js` y utiliza SQLite para persistencia.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Personalización
 
-## 🧞 Commands
+Puedes modificar los componentes en `frontend/src/Components/` y los estilos en `frontend/src/styles/global.css` para adaptar la app a tus necesidades.
 
-All commands are run from the root of the project, from a terminal:
+## Autor y contacto
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+- Kevin Gómez, Gary Castaño y Maruo Anaya
+- [GitHub](https://github.com/GomezRKevinM)
+- kevingomez.dev@gmail.com
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+---
+¡Contribuciones y sugerencias son bienvenidas!

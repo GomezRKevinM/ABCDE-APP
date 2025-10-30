@@ -9,7 +9,7 @@ const  listasTareas = await obtenerListasTareas().then((data) => data).catch((er
 
 ---
 <Layout title="Listas de Tareas">
-        <div class="p-4 px-8 w-screen pb-20 transition-normal overflow-y-auto overflow-x-hidden">
+        <div id="container-lista" class="p-4 px-8 w-screen pb-20 transition-normal overflow-y-auto overflow-x-hidden">
             <h1 class="text-3xl text-white w-95  font-bold text-center mt-10"><i class="fa-solid fa-list-check"></i> Listas de Tareas</h1>
             <div class="container mx-auto mt-5">
                 <p class="text-gray-600 text-lg">Aquí puedes ver y gestionar tus listas de tareas.</p>
@@ -42,3 +42,15 @@ const  listasTareas = await obtenerListasTareas().then((data) => data).catch((er
         </div>
 
 </Layout>
+<style>
+    #container-lista::-webkit-scrollbar{
+        width: 8px;
+    }
+    #container-lista::-webkit-scrollbar-thumb{
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 4px;
+    }
+    #container-lista::-webkit-scrollbar-thumb:hover{
+        background: rgba(255, 255, 255, 0.4);
+    }
+</style>
