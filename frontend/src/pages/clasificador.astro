@@ -1,0 +1,20 @@
+---
+import { categorizarTareas } from "../lib/AbcdeClient.js";
+---
+
+<html>
+  <body>
+    <h1>Clasificador ABCDE</h1>
+    <form id="formulario">
+      <textarea name="tareas" placeholder="Escribe una tarea por línea"></textarea>
+      <button type="submit">Categorizar</button>
+    </form>
+    <textarea id="chat" placeholder="Escribe tu mensaje aquí..." />
+    <button id="send">Enviar</button>
+    <a href="/">Volver</a>
+    <pre id="resultado"></pre>
+    <p id="answer"></p>
+
+    <script src="./src/lib/categorizar.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+---
+import InProgress from "../pages/tasks/in-progress.astro";
+import ANav from "./ANav.astro";
+const {lista = {}} = Astro.props;
+const {tareas,taskCount, completedCount} = await fetch(`http://localhost:3001/api/tasks/list/${lista.id}`)
+  .then(response => response.json())
+  .then(data => {
+    return {
+      taskCount: data.length,
+      completedCount: data.filter((task: { estado: string; }) => task.estado == "Completada").length,
+      en_curso: 10,
+      tareas: data
+    };
+  });
+---
+<li id={lista.id} class="bg-gradient-to-br from-gray-800 to-cyan-950 hover:shadow-cyan-300 hover:scale-102 transition-all group p-4 rounded shadow shadow-amber-50 hover:cursor-pointer select-none">
+    <details >
+        <summary class="list-none">
+            <div class="flex items-center justify-between">
+                 <div>
+                    <h2 class="text-xl group-hover:text-cyan-400 text-white">{lista.nombre}</h2>
+                    <p class="text-gray-400">{lista.descripcion}</p>
+                </div>
+                <div class="flex justify-between opacity-0 bg-gray-900/80 border rounded group-hover:opacity-100 px-2 gap-5 items-center">
+                    <button title="editar" class="text-white hover:cursor-pointer"><i class="fa-solid fa-pencil"></i></button>
+                    <button title="eliminar" class="text-white hover:cursor-pointer"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            </div>
+           
+            <div class="text-gray-400 group-hover:text-emerald-400 flex items-center mt-4">
+                Tareas: {taskCount} | En curso {tareas.filter((task: { estado: string; }) => task.estado == "En curso").length} | Completadas: {completedCount}
+            </div>
+        </summary>
+
+        {tareas.length > 0 ? (
+            <ul class="mt-5 bg-gray-900/80 p-4 rounded space-y-2">
+                {tareas.map((tarea: { id: number; estado: string; titulo: string; }) => (
+                    <li id={tarea.id} class={(tarea.estado === "Completada" && "border-green-400" || tarea.estado === "En curso" && "border-yellow-400" || tarea.estado === "pendiente" && "border-gray-400") +" border-b-3 bg-white p-2 rounded flex justify-between items-center"}>
+                        <div class="flex">
+                            <input type="radio" name="tarea" id={`tarea-${tarea.id}`} class="mr-2" />
+                            <span class={tarea.estado === "Completada" && "line-through text-green-400" || tarea.estado === "En curso" && "text-yellow-400"}>{tarea.title}</span>
+                        </div>
+                        <span class="text-sm text-gray-400">{tarea.estado}</span>
+                        
+                    </li>
+                ))}
+            </ul>
+        ) : (
+            <p class="text-gray-500">No hay tareas en esta lista.</p>
+        )}
+    </details>
+    {
+        taskCount > 0 ? (
+                <div class="w-full h-2 mt-2 rounded-4xl bg-gray-700">
+                    <div class="h-full rounded-4xl bg-emerald-400" style={{ width: `${(completedCount / taskCount) * 100}%` }}></div>
+                </div>
+        ) : (
+            <div class="w-full h-2 mt-2 rounded-4xl bg-gray-700">
+                <div class="h-full rounded-4xl bg-gray-400" style={{ width: `100%` }}></div>
+            </div>
+        )
+    }
+
+</li>

@@ -1,0 +1,30 @@
+{
+  "name": "OpTime",
+  "productName": "OpTime",
+  "version": "1.0.0",
+  "description": "Esta es una app que permite optimizar tu tiempo para cumplir con tus tareas",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "concurrently --kill-others-on-fail \"npm run dev --prefix frontend\" \"wait-on http://localhost:4321 && electron .\"",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "express": "node --watch server.js"
+  },
+  "author": "Kevin Gómez",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^9.2.0",
+    "electron": "^37.2.6",
+    "wait-on": "^8.0.4"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "multer": "^2.0.2",
+    "openai": "^5.12.2",
+    "sqlite3": "^5.1.7"
+  },
+  "build": {
+    "productName": "OpTime",
+    "appId": "com.kevingomez.optime"
+  }
+}

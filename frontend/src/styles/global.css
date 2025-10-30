@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@tailwind base;
+
+@tailwind utilities;
+@layer base {
+  body {
+    @apply bg-[var(--color-bg)] text-gray-900;
+  }
+  :root{
+    --color-A: #E53E3E;
+    --color-B: #ED8936;
+    --color-C: #63B3ED;
+    --color-D: #48BB78;
+    --color-E: #A0AEC0;
+    --color-bg: #2D3748;
+    --text-primary: #FFF;
+    --text-secondary: #CBD5E0;
+    --color-completed: #38A169;
+    --nav-link: #CBD5E0;
+    --nav-link-hover: #63dded;
+    --nav-bg-gradient: linear-gradient(135deg, #2D3748 0%, #4A5568 100%);
+    --nav-bg-gradient-hover: linear-gradient(135deg, #6a7992 , #39465c );
+  }
+}
+@layer components {
+ .color-A { color: #E53E3E;}
+ .color-B { color: #ED8936;}
+ .color-C { color: #63B3ED;}
+ .color-D { color: #48BB78;}
+ .color-E { color: #A0AEC0;}
+ .bg-primary { background-color: #2D3748;}
+ .text-primary { color: #FFF;}
+ .text-secondary { color: #CBD5E0;}
+ .color-completed { color: #3ae78b;}
+ .color-pending { color: #ff2a2a;}
+ .color-in-progress { color: #3288f8;}
+ .nav-link { color: var(--nav-link);  background: var(--nav-bg-gradient); &:hover { color: var(--nav-link-hover); background: var(--nav-bg-gradient-hover); filter: brightness(0.9); } }
+
+}

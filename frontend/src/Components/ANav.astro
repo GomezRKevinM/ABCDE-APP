@@ -1,0 +1,20 @@
+---
+const {title=null,texto,href,icon = {color:""},logo,estado} = Astro.props;
+
+
+
+if(estado === "Pendiente"){
+   icon.color = " color-pending "
+}else if(estado === "En curso"){
+   icon.color = " color-in-progress "
+}else if(estado === "Completada"){
+   icon.color = " color-completed ";
+}
+---
+<a  href={href} class="nav-link relative mx-2 w-full px-4 py-2 rounded-2xl transition-all">
+    <i class={ logo + icon.color}></i> {texto}
+    {title !== null ?(
+        <span class="tooltip-text min-w-5 p-2 w-fit max-w-dvw rounded bg-gray-800  hidden absolute">{title}</span>
+    ) : null}
+</a>
+

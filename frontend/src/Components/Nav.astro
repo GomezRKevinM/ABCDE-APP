@@ -1,0 +1,47 @@
+---
+import ANav from "./ANav.astro"
+---
+<nav id="navHeader" class="close flex items-center transition-all duration-300 justify-between w-fit gap-4 ">
+    <div class="flex items-center w-full px-4 bg-white rounded-full border border-cyan-50/80 justify-around gap-2">
+        <i class="fa-solid fa-magnifying-glass text-gray-800 text-2xl"></i>
+        <input type="text" placeholder="Buscar..." class="p-2 rounded text-gray-700 text-xl outline-0 w-full md:w-64" />
+    </div>
+    <div class="flex items-center justify-between gap-4">
+        <ANav title="Lista de Tareas" logo="fa-solid fa-list-check"  href="/ListTask" />
+        <ANav title="Inicio" logo="fa-solid fa-house"  href="/" />
+        <ANav title="Hoy" logo="fa-solid fa-calendar-day"  href="/tasks/now" />
+        <ANav title="Pendientes" logo="fa-solid fa-circle" estado="Pendiente" href="/tasks/pending" />
+        <ANav title="En curso" logo="fa-solid fa-circle" estado="En curso" href="/tasks/in-progress" />
+        <ANav title="Completadas" logo="fa-solid fa-circle" estado="Completada" href="/tasks/completed" />
+        <ANav title="Ayuda" logo="fa-solid fa-circle-question" href="/help" />
+    </div>
+</nav>
+<style>
+    nav.close{
+        transform: translateY(-150%);
+    }
+    nav.open{
+        transform: translateY(0);
+    }
+</style>
+<script >
+    const ancores = document.querySelectorAll('a')
+    const navEstado = localStorage.getItem('navState');
+
+
+        ancores.forEach(anchor => {
+        anchor.addEventListener('mouseenter', (event) => {
+            const x = event.clientX;
+            const y = event.clientY;
+            const tooltip = anchor.querySelector('.tooltip-text');
+            tooltip?.classList.remove('hidden');
+            tooltip.style.top = (y+10) + 'px';
+            tooltip.style.left = x-(x*0.96) + 'px';
+
+        });
+        anchor.addEventListener('mouseleave', () => {
+            const tooltip = anchor.querySelector('.tooltip-text');
+            tooltip?.classList.add('hidden');
+        });
+    });
+</script>

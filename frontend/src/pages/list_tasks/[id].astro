@@ -1,0 +1,27 @@
+---
+// [id].astro
+import Layout from "../../Layout/Layout.astro";
+import { obtenerListaTareasPorId, obtenerListasTareas } from "../../lib/AbcdeClient";
+
+const { id } = Astro.params;
+const lista = await obtenerListaTareasPorId(id);
+const list = lista.lista;
+const tareas = lista.tareas;
+
+export async function getStaticPaths() {
+  const listas = await obtenerListasTareas(); // ← obtiene todas las listas
+  return listas.map((lista: { id: any; }) => ({
+    params: { id: Number(lista.id) },
+  }));
+}
+---
+<Layout title="Tarea">
+    <div class="px-26 py-8">
+        <h1 class="text-3xl text-white w-95 font-bold text-center mt-10">
+            <i class="fa-solid fa-list"></i> Lista {list.nombre}
+        </h1>
+        <div class="container mx-auto mt-5">
+            <p class="text-gray-600 text-lg">{list.descripcion}</p>
+        </div>
+    </div>
+</Layout>

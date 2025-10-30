@@ -1,0 +1,84 @@
+---
+import "../styles/global.css"
+import ANav from "./ANav.astro"
+import { obtenerListasTareas } from "../lib/AbcdeClient";
+
+const listasTareas = obtenerListasTareas().then((listas) => {
+    return listas;
+}).catch((error) => {
+    console.error("Error al obtener las listas de tareas:", error);
+    return [];
+});
+---
+<nav id="navLat" class="bg-gray-800/80 open h-full w-96 pb-24">
+    <div class=" w-full h-fit pt-6 px-4 pb-2 ">
+        <div class="flex  items-center w-full px-4 py-1 bg-white rounded-full border border-cyan-50/80 justify-around gap-2">
+            <i class="fa-solid fa-magnifying-glass text-gray-800 text-2xl"></i>
+            <input type="text" placeholder="Buscar..." class="p-2 rounded text-gray-700 text-xl outline-0 w-full md:w-64" />
+        </div>
+    </div>
+
+    <div class="flex px-4 flex-col items-center text-left mt-5 text-2xl gap-4">
+        <h2 class="text-white"><i class="fa-solid fa-list"></i> Listas de Tareas</h2>
+        {obtenerListasTareas().then((listas) => {
+            return listas.map((lista: { nombre: string; id: any; }) => (
+                <ANav texto={lista.nombre} href={`/list_tasks/${lista.id}`} />
+            ));
+        })}
+
+        <h2 class="text-white mt-7"><i class="fa-solid fa-folder"></i> Tareas </h2>
+        <ANav logo ="fa-solid fa-calendar-day" texto="Hoy" href="/tasks/now" />
+        <ANav logo="fa-solid fa-circle" estado="Pendiente" texto="Pendientes" href="/tasks/pending" />
+        <ANav logo="fa-solid fa-circle" estado="En curso" texto="En curso" href="/tasks/in-progress" />
+        <ANav logo="fa-solid fa-circle" estado="Completada" texto="Completadas" href="/tasks/completed" />
+
+        <h2 class="text-white mt-7"><i class="fa-solid fa-folder"></i> Menu</h2>
+       
+        <ANav logo="fa-solid fa-house" texto="Inicio" href="/" />
+        <ANav logo="fa-solid fa-info-circle" texto="Acerca de" href="#" />
+        <ANav logo="fa-solid fa-envelope" texto="Contacto" href="#" />
+        <ANav logo="fa-solid fa-question-circle" texto="Ayuda" href="#" />
+        <ANav logo="fa-solid fa-user" texto="Perfil" href="#" />
+        <ANav logo="fa-solid fa-cog" texto="Configuración" href="#" />
+        
+ 
+    </div>
+</nav>
+
+<style>
+    *{
+        box-sizing: border-box;
+    }
+    #navLat{
+        contain: content;
+        overflow-y: auto;
+        overflow-x: hidden;
+        z-index: 2;
+       transition: all 0.5s ease;
+    }
+
+    .close{
+       transform: translateX(-100%);
+    }
+
+    .open{
+        transform: translateX(0%);
+    }
+
+    #navLat::-webkit-scrollbar {
+        width: 4px;
+    }
+    #navLat:hover#navLat::-webkit-scrollbar-thumb {
+        background-color: rgba(60, 171, 223, 0.8);
+    }
+
+    #navLat::-webkit-scrollbar-thumb {
+        transition: all 0.5s ease;
+        background-color: rgba(255, 255, 255, 0.5);
+        border-radius: 4px;
+    }
+
+    #navLat::-webkit-scrollbar-thumb:hover {
+        background-color: rgba(255, 255, 255, 0.8);
+    }
+</style>

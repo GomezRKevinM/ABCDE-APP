@@ -1,0 +1,82 @@
+---
+import { obtenerHistorialChat } from "../lib/AbcdeClient";
+
+
+const {title="Chat IA",open=true} = Astro.props;
+const messages = [
+    {
+        user: "Kevin",
+        message: "Hola, podrias ayudarme a categorizar mis tareas?"
+    },
+    {
+        user: "Agente",
+        message: "Claro, estoy aquí para ayudarte, Kevin. ¿En qué lista de tareas se encuentran las tareas que quieres categorizar o prefieres que lo haga en todas ?"
+    }
+]
+
+---
+<div id="chat" class={`bg-primary text-primary h-screen w-1/4 fixed right-0 top-0 shadow-2xl`}>
+    <header class="bg-gray-800 flex items-center justify-between text-white p-4">
+        <h1 class="text-2xl font-bold">{title}</h1>
+
+        <i class="fa-solid fa-right-long"></i>
+    </header>
+    
+    <ul class="flex flex-col mt-4">
+        <!-- {
+            historial.then(data => {
+                return data.map((msg: { user: unknown; message: unknown; }) => (
+                    msg.user === "Agente" ? (
+                        <div class="px-2">
+                            <span class="text-secondary">respuesta</span>
+                            <li class="p-2 ">{msg.message}</li>
+                        </div>
+                    ) : (
+                        <div class="flex flex-col items-end gap-0.5 justify-center px-2">
+                            <span class="px-2 text-secondary">{msg.user}</span>
+                            <li class="p-2 rounded-2xl bg-gray-500 w-fit max-w-2xs ">{msg.message}</li>
+                        </div>
+                    )
+                ));
+            })
+        } -->
+
+        {messages.map((msg) => (
+        msg.user === "Agente" ? (
+            <div class="px-2">
+            <span class="text-secondary">respuesta</span>
+            <li class="p-2 ">{msg.message}</li>
+            </div>
+        ) : (
+            <div class="flex flex-col items-end gap-0.5 justify-center px-2">
+            <span class="px-2 text-secondary">{msg.user}</span>
+            <li class="p-2 rounded-2xl bg-gray-500 w-fit max-w-2xs ">{msg.message}</li>
+            </div>
+        )
+        ))}
+        <slot />
+    </ul>
+   
+    <div class="w-1/4 fixed bottom-0 p-4 select-none">
+            <textarea class="w-full outline-0 p-2 px-4 rounded-full shadow-gray-500 shadow" id="input" placeholder="Escribe un mensaje..."></textarea>
+    </div>
+    <style>
+        #input{
+            outline: none;
+            width: 22rem;
+            min-height: 1.5rem;
+            height: 1.5rem;
+            resize: none
+            form-sizing: content;
+        }
+        #chat{
+            transition: all 0.3s ease;
+        }
+        #chat.close{
+            transform: translateX(150%);
+        }
+        #chat.open{
+            transform: translateX(0);
+        }
+    </style>
+</div>
